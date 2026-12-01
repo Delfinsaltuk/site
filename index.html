@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delfin Saltuk · Odam</title>
+<meta name="description" content="Kişisel site: karanlık bir oda. Hangi nesneye dokunacağını sen seç, oda hatırlasın.">
+<style>
+:root{--ink:#14161f;--paper:#f6f7fb;--soft:#fff;--line:#d6d9e6;--blue:#2b3dff;--sun:#ffc933;--night:#151a2e;--floor:#232a46;--glow:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1;margin:0 0 .6em}
+h1{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+main :focus-visible{outline-color:var(--blue)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:30}.skip:focus{left:0}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+section.s{padding:4.5rem 0;border-top:1px solid var(--line)}
+p{max-width:62ch}
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:4rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;text-decoration:none;color:var(--ink)}
+.mark{width:2rem;height:2rem;border-radius:.3rem;background:linear-gradient(135deg,var(--night) 55%,var(--sun) 55%);border:2px solid var(--ink)}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--blue)}
+#menuBtn{display:none;font:inherit;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:.5rem;padding:.4rem .8rem;cursor:pointer}
+@media(max-width:640px){#menuBtn{display:block}
+nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1rem}
+nav ul.open{display:flex}nav a{display:block;padding:.7rem 0}}
+
+/* HERO = oda */
+.hero{background:var(--night);color:#eef0fa;padding:3rem 0 3.5rem}
+.hero p{color:#cfd3ea}
+.room{position:relative;margin:1.5rem 0 1rem;height:clamp(22rem,52vw,30rem);border:3px solid #eef0fa;border-radius:.4rem;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 18%,rgba(255,201,51,calc(var(--glow)*.55)),transparent 62%),
+  linear-gradient(to bottom,#1b2140 0,#151a2e 70%)}
+.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:var(--floor);border-top:3px solid #eef0fa}
+.obj{position:absolute;z-index:2;transform:translate(-50%,-50%);width:6.2rem;min-height:6.2rem;padding:.4rem .3rem;font:inherit;font-size:.85rem;line-height:1.2;
+ color:#eef0fa;background:rgba(21,26,46,.7);border:2px solid #8b92b8;border-radius:.6rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.25rem;
+ opacity:calc(.55 + var(--glow)*.45)}
+.obj svg{width:2.4rem;height:2.4rem;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.obj .seen{display:none;font-weight:700;color:var(--sun)}
+.obj.visited{border-color:var(--sun);border-style:solid;background:rgba(255,201,51,.12)}
+.obj.visited .seen{display:block}
+.obj:not(.visited){border-style:dashed}
+.obj[aria-expanded="true"]{outline:3px solid var(--sun);outline-offset:3px}
+.hud{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;font-size:.95rem}
+#panel{margin:1rem 0;padding:1rem 1.2rem;border-left:6px solid var(--sun);background:rgba(255,255,255,.07);min-height:5.5rem}
+#panel h2{font-size:1.5rem;margin-bottom:.3rem}
+#panel a{color:var(--sun)}
+button.reset{font:inherit;font-size:.9rem;cursor:pointer;color:#eef0fa;background:none;border:2px solid #8b92b8;border-radius:2rem;padding:.3rem .9rem}
+
+/* diğer bölümler */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1.2rem}
+.card{background:var(--soft);border:2px solid var(--ink);border-radius:.4rem;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line);display:block}
+.card div{padding:1rem}.card h3{font-size:1.3rem;margin-bottom:.3rem}.card p{margin:0 0 .8rem;font-size:.98rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;font-size:.95rem}
+footer ul{list-style:none;display:flex;gap:1.2rem;flex-wrap:wrap;padding:0;margin:.6rem 0 0}
+@media(max-width:560px){.obj{width:5rem;min-height:5rem;font-size:.75rem}.obj svg{width:1.8rem;height:1.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><div class="wrap bar">
+ <a class="brand" href="#hero"><span class="mark" aria-hidden="true"></span>Delfin Saltuk</a>
+ <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button>
+ <nav aria-label="Ana menü"><ul id="menu">
+  <li><a href="#hero">Oda</a></li><li><a href="#about">Hakkımda</a></li><li><a href="#projects">Projeler</a></li><li><a href="#contact">İletişim</a></li>
+ </ul></nav>
+</div></header>
+
+<main id="main">
+<section id="hero" class="hero" aria-labelledby="h-hero"><div class="wrap">
+ <h1 id="h-hero">Odam karanlık. Işığı sen yakarsın.</h1>
+ <p>Her nesne yaptığım bir işin kapısı. Hangisine ve hangi sırayla dokunacağını sen seç: gezdikçe oda aydınlanır ve rotanı hatırlar. Bir süre hiçbir şey yapmazsan ışık yavaşça söner. Ziyaretçi olmadan da her şey aşağıda yazıyor.</p>
+ <div class="room" id="room" role="group" aria-label="Oda: nesneleri seç"></div>
+ <div class="hud">
+  <span id="count" role="status" aria-live="polite">0 / 0 nesne görüldü</span>
+  <span id="route">Rotan: henüz yok</span>
+  <button class="reset" id="resetBtn">Odayı sıfırla</button>
+ </div>
+ <div id="panel" aria-live="polite"><h2>Bir nesne seç</h2><p>Fareyle dokun ya da Tab ile gezip Enter'a bas.</p></div>
+</div></section>
+
+<section id="about" class="s" aria-labelledby="h-about"><div class="wrap">
+ <h2 id="h-about">Hakkımda</h2>
+ <p>Ben Delfin. Yaşar Üniversitesi'nde Yeni Medya ve İletişim okuyorum. Fotoğraf çekmeyi ve yeni yerler görmeyi seviyorum; etkileşimli işlere de aynı merakla bakıyorum.</p>
+ <p><strong>İlgi alanlarım:</strong> fotoğraf, gezmek, etkileşimli medya.</p>
+ <p><strong>Nasıl üretirim:</strong> Bir yeri fotoğraflarken önce dolaşıp bakarım, sonra çekerim. Projelerime de böyle başlarım: önce küçük bir şey denerim, nasıl çalıştığını izler, sonra değiştiririm.</p>
+</div></section>
+
+<section id="projects" class="s" aria-labelledby="h-projects"><div class="wrap">
+ <h2 id="h-projects">Projeler</h2>
+ <ul class="grid">
+  <li class="card"><img src="assets/dont-wake-the-moon.png" alt="Uyuyan bir ay, yıldızlar ve bulutlar: DON'T WAKE THE MOON! için çizilmiş kapak görseli" loading="lazy"><div><h3>DON'T WAKE THE MOON!</h3><p>Ay'ı uyandırmadan beş altın rüyayı kurtardığın, gecikmeli yankının seninle birlikte hareket ettiği küçük bir gece oyunu.</p><a href="https://delfinsaltuk.github.io/dont-wake-the-moon/">Projeyi aç</a></div></li>
+  <li class="card"><img src="assets/ghost-bargain-island.png" alt="Karanlık bir adada süzülen hayaletler: Ghost Bargain Island için çizilmiş kapak görseli" loading="lazy"><div><h3>Ghost Bargain Island</h3><p>Hayaletlerin ve bir adanın yer aldığı etkileşimli bir proje.</p><a href="https://delfinsaltuk.github.io/GHOST-BARGAIN-/">Projeyi aç</a></div></li>
+ </ul>
+</div></section>
+
+<section id="contact" class="s" aria-labelledby="h-contact"><div class="wrap">
+ <h2 id="h-contact">İletişim</h2>
+ <p>Bana yazmak için odayı gezmen gerekmiyor.</p>
+ <ul>
+  <li>E-posta: <a href="mailto:delfinsaltuk13@gmail.com">delfinsaltuk13@gmail.com</a></li>
+  <li>GitHub: <a href="https://github.com/delfinsaltuk">github.com/delfinsaltuk</a></li>
+  <li>Sosyal medya: <a href="[SOSYAL-MEDYA-LINKİN]">[Instagram vb.]</a></li>
+ </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div>© 2026 Delfin Saltuk</div>
+ <ul><li><a href="#credits">Krediler</a></li><li><a href="#hero">Başa dön</a></li></ul>
+ <p id="credits">Animasyon: <a href="https://gsap.com/">GSAP</a>. Fikir kaynağı: NMED 3203 lab (Agency ve Temporality premisleri). DON’T WAKE THE MOON! ve Ghost Bargain Island: Delfin Saltuk. Proje görselleri bu site için çizilmiş illüstrasyonlardır.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ===== Kurallar ve sayılar: canlı değişiklikte buraya bak ===== */
+const CONFIG = {
+  IDLE_SECONDS: 15,     // bu kadar sn hareketsizlikte ışık azalır (Temporality)
+  IDLE_STEP: 0.12,      // her seferinde ne kadar azalır
+  IDLE_MAX: 0.4,        // en fazla ne kadar azalır
+  MIN_GLOW: 0.04,       // oda hiç tamamen kararmaz
+  GLOW_SECONDS: 1.2,    // ışığın değişme süresi
+  STORAGE_KEY: 'oda-state-v1'
+};
+const ICONS = {
+  book:  '<path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6"/>',
+  radio: '<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="9" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/>',
+  tv:    '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  moon:  '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+  mail:  '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/>'
+};
+const OBJECTS = [   // x ve y: odanın yüzdesi olarak konum
+  { id:'defter', label:'Defter', icon:'book',   x:16, y:60, title:'Hakkımda', line:'Yeni medya öğrencisiyim; bakarak, deneyerek ve değiştirerek üretirim.', href:'#about', cta:'Hakkımda bölümüne git' },
+  { id:'ay',     label:'DON\'T WAKE THE MOON!', icon:'moon', x:36, y:34, title:'DON\'T WAKE THE MOON!', line:'Beş altın rüyayı kurtar, Ay\'ı uyandırma.', href:'https://delfinsaltuk.github.io/dont-wake-the-moon/', cta:'Projeyi aç' },
+  { id:'ada',    label:'Ghost Bargain Island', icon:'globe', x:70, y:36, title:'Ghost Bargain Island', line:'Hayaletlerin ve bir adanın yer aldığı etkileşimli bir proje.', href:'https://delfinsaltuk.github.io/GHOST-BARGAIN-/', cta:'Projeyi aç' },
+  { id:'posta',  label:'Posta kutusu', icon:'mail', x:50, y:78, title:'İletişim', line:'Bana yazabilirsin.', href:'#contact', cta:'İletişim bölümüne git' }
+];
+/* ============================================================== */
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const room = $('room'), panel = $('panel'), countEl = $('count'), routeEl = $('route');
+
+// Temporality: oda önceki ziyareti hatırlar
+function load() {
+  try { return Object.assign({ visited: [], visits: 0 }, JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY))); }
+  catch (e) { return { visited: [], visits: 0 }; }
+}
+function save() { try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+let state = load(); state.visits++; save();
+
+let idleTicks = 0, penalty = 0, shownGlow = 0;
+function baseGlow() { return state.visited.length / OBJECTS.length; }
+function setGlow() {
+  const v = Math.max(CONFIG.MIN_GLOW, baseGlow() - penalty);
+  if (window.gsap && !reduce) gsap.to(room, { '--glow': v, duration: CONFIG.GLOW_SECONDS });
+  else room.style.setProperty('--glow', v);
+}
+
+const buttons = {};
+OBJECTS.forEach(o => {
+  const b = document.createElement('button');
+  b.className = 'obj'; b.style.left = o.x + '%'; b.style.top = o.y + '%';
+  b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[o.icon] + '</svg><span>' + o.label + '</span><span class="seen">✓ görüldü</span>';
+  b.addEventListener('click', () => openObj(o));   // Agency: rotayı ziyaretçi seçer
+  room.appendChild(b); buttons[o.id] = b;
+});
+
+function render() {
+  OBJECTS.forEach(o => buttons[o.id].classList.toggle('visited', state.visited.includes(o.id)));
+  countEl.textContent = state.visited.length + ' / ' + OBJECTS.length + ' nesne görüldü';
+  routeEl.textContent = state.visited.length
+    ? 'Rotan: ' + state.visited.map(id => OBJECTS.find(o => o.id === id).label).join(' → ')
+    : 'Rotan: henüz yok';
+}
+
+function openObj(o) {
+  Object.values(buttons).forEach(b => b.setAttribute('aria-expanded', 'false'));
+  buttons[o.id].setAttribute('aria-expanded', 'true');
+  if (!state.visited.includes(o.id)) { state.visited.push(o.id); save(); }
+  panel.innerHTML = '<h2></h2><p></p><a></a>';
+  panel.querySelector('h2').textContent = o.title;
+  panel.querySelector('p').textContent = o.line;
+  const a = panel.querySelector('a'); a.href = o.href; a.textContent = o.cta;
+  render(); setGlow();
+  if (window.gsap && !reduce) gsap.from(panel, { x: -16, opacity: 0, duration: 0.35 });
+}
+
+$('resetBtn').addEventListener('click', () => {
+  state = { visited: [], visits: state.visits }; save();
+  panel.innerHTML = '<h2>Oda sıfırlandı</h2><p>Yeniden karanlık. Bir nesne seç.</p>';
+  Object.values(buttons).forEach(b => b.setAttribute('aria-expanded', 'false'));
+  render(); setGlow();
+});
+
+// Temporality: hareketsiz kalırsan ışık azalır, dokunursan geri gelir
+['pointerdown', 'keydown', 'pointermove'].forEach(ev => addEventListener(ev, () => {
+  idleTicks = 0;
+  if (penalty) { penalty = 0; setGlow(); }
+}, { passive: true }));
+setInterval(() => {
+  if (document.hidden) return;
+  idleTicks++;
+  if (idleTicks % CONFIG.IDLE_SECONDS === 0 && penalty < CONFIG.IDLE_MAX) {
+    penalty = Math.min(penalty + CONFIG.IDLE_STEP, CONFIG.IDLE_MAX); setGlow();
+  }
+}, 1000);
+
+// Açılış: ilk mi, dönen ziyaretçi mi
+if (state.visited.length) {
+  panel.innerHTML = '<h2>Tekrar hoş geldin</h2><p>' + state.visited.length + ' nesneyi hatırlıyorum. Kaldığın yerden devam edebilirsin.</p>';
+}
+render(); setGlow();
+
+const menuBtn = $('menuBtn'), menu = $('menu');
+menuBtn.addEventListener('click', () => { const o = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+</script>
+</body>
+</html>
